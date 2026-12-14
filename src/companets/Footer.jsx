@@ -1,5 +1,50 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ExternalLink, ArrowRight } from "lucide-react";
+
+const partners = [
+  {
+    id: "tarbion",
+    name: "Tarbion",
+    subtitle: "Tarbiyaga asoslangan zamonaviy ta’lim",
+    image: "/images/partners/tarbion.webp",
+    imageClass: "h-16 w-full object-contain",
+  },
+  {
+    id: "hashim-school",
+    name: "Hashim School",
+    subtitle: "Hamkor tashkilot",
+    image: "/images/partners/hashim-school.webp",
+    imageClass: "h-20 w-20 rounded-full object-contain",
+  },
+  {
+    id: "fimmi",
+    name: "Fimmi",
+    subtitle: "fimmi.uz",
+    type: "fimmi",
+  },
+  {
+    id: "ershi",
+    name: "Ershi Logistics Center",
+    subtitle: "Logistika markazi",
+    image: "/images/partners/ershi-logistics.webp",
+    imageClass: "h-20 w-full rounded-lg object-cover",
+  },
+  {
+    id: "aslzar",
+    name: "ASLZAR",
+    subtitle: "Hamkor tashkilot",
+    image: "/images/partners/aslzar.webp",
+    imageClass: "h-20 w-full object-contain",
+  },
+  {
+    id: "smart-english",
+    name: "Smart English",
+    subtitle: "Hamkor tashkilot",
+    image: "/images/partners/smart-english.webp",
+    imageClass: "h-24 w-auto max-w-full object-contain",
+  },
+];
 
 function Footer() {
   const links = [
@@ -8,7 +53,7 @@ function Footer() {
     { id: "footer-workers", title: "Işçilar", path: "/workers" },
     {
       id: "footer-create",
-      title: "Eʼlon beriş",
+      title: "E’lon beriş",
       path: "/create-vacancy",
     },
     {
@@ -16,16 +61,22 @@ function Footer() {
       title: "Iş beruvçilar",
       path: "/vacancies",
     },
-    { id: "footer-guide", title: "Qöllanmalar", path: "/about" },
+    {
+      id: "footer-guide",
+      title: "Qöllanmalar",
+      path: "/about",
+    },
   ];
 
   return (
     <footer className="relative mt-16 w-full overflow-hidden bg-[#171044] text-white">
       {/* DECORATION */}
       <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-purple-600/10 blur-3xl" />
+
       <div className="absolute -bottom-32 left-20 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-[1440px] px-6 py-12 md:px-10 lg:px-14">
+        {/* LOGO VA HAVOLALAR */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
           {/* LOGO */}
           <div className="flex flex-col items-center md:items-start">
@@ -81,6 +132,79 @@ function Footer() {
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* PARTNERS */}
+        <div className="mt-16 border-t border-white/10 pt-12">
+          <div className="mb-8 text-center">
+            <span className="text-xs font-bold uppercase tracking-[3px] text-purple-400">
+              Biz bilan birga
+            </span>
+
+            <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">
+              Hamkorlarimiz
+            </h3>
+
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-purple-200/70">
+              Biz bilan birga yangi imkoniyatlar yaratib kelayotgan
+              hamkorlarimiz.
+            </p>
+          </div>
+
+          {/* PARTNER CARDS */}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {partners.map((partner) => (
+              <div
+                key={partner.id}
+                className="group flex min-h-[190px] flex-col items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/[0.09] hover:shadow-xl hover:shadow-purple-900/20"
+              >
+                {/* LOGO AREA */}
+                <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3">
+                  {partner.type === "fimmi" ? (
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-lg bg-gradient-to-br from-[#6843E5] to-[#9B7AFF]">
+                      <span className="text-4xl font-black tracking-tight text-white">
+                        Fimmi
+                      </span>
+
+                      <span className="mt-1 text-xs font-semibold text-white/80">
+                        fimmi.uz
+                      </span>
+                    </div>
+                  ) : (
+                    <img
+                      src={partner.image}
+                      alt={`${partner.name} logotipi`}
+                      className={`transition duration-300 group-hover:scale-105 ${partner.imageClass}`}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+
+                {/* PARTNER NAME */}
+                <div className="mt-4">
+                  <h4 className="text-sm font-extrabold text-white">
+                    {partner.name}
+                  </h4>
+
+                  <p className="mt-1 text-[11px] leading-5 text-purple-200/60">
+                    {partner.subtitle}
+                  </p>
+
+                  {partner.type === "fimmi" && (
+                    <a
+                      href="https://fimmi.uz"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-purple-300 transition hover:text-white"
+                    >
+                      Saytga o‘tish
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
