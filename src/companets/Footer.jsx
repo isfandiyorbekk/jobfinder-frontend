@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 const partners = [
   {
@@ -8,41 +8,55 @@ const partners = [
     name: "Tarbion",
     subtitle: "Tarbiyaga asoslangan zamonaviy ta’lim",
     image: "/images/partners/tarbion.webp",
-    imageClass: "h-16 w-full object-contain",
   },
   {
     id: "hashim-school",
     name: "Hashim School",
-    subtitle: "Hamkor tashkilot",
+    subtitle: "Ta’lim va robototexnika",
     image: "/images/partners/hashim-school.webp",
-    imageClass: "h-20 w-20 rounded-full object-contain",
   },
   {
     id: "fimmi",
     name: "Fimmi",
-    subtitle: "fimmi.uz",
+    subtitle: "Bepul e’lonlar platformasi",
     type: "fimmi",
+    href: "https://fimmi.uz",
   },
   {
     id: "ershi",
-    name: "Ershi Logistics Center",
-    subtitle: "Logistika markazi",
+    name: "Ershi Logistics",
+    subtitle: "Move with us",
     image: "/images/partners/ershi-logistics.webp",
-    imageClass: "h-20 w-full rounded-lg object-cover",
   },
   {
     id: "aslzar",
     name: "ASLZAR",
     subtitle: "Hamkor tashkilot",
     image: "/images/partners/aslzar.webp",
-    imageClass: "h-20 w-full object-contain",
   },
   {
     id: "smart-english",
     name: "Smart English",
-    subtitle: "Hamkor tashkilot",
+    subtitle: "Ingliz tili ta’limi",
     image: "/images/partners/smart-english.webp",
-    imageClass: "h-24 w-auto max-w-full object-contain",
+  },
+  {
+    id: "marhamat",
+    name: "Marhamat",
+    subtitle: "Naslli chorva MCHJ",
+    image: "/images/partners/marhamat.webp",
+  },
+  {
+    id: "oybek-kapital",
+    name: "Oybek Kapital Chorvasi",
+    subtitle: "Fermer xo‘jaligi",
+    image: "/images/partners/oybek-kapital.webp",
+  },
+  {
+    id: "tex-stroy",
+    name: "Tex Stroy",
+    subtitle: "Quriliş kompaniyasi",
+    image: "/images/partners/tex-stroy.webp",
   },
 ];
 
@@ -135,9 +149,9 @@ function Footer() {
           </div>
         </div>
 
-        {/* PARTNERS */}
-        <div className="mt-16 border-t border-white/10 pt-12">
-          <div className="mb-8 text-center">
+        {/* HAMKORLAR */}
+        <section className="mt-16 border-t border-white/10 pt-12">
+          <div className="mb-9 text-center">
             <span className="text-xs font-bold uppercase tracking-[3px] text-purple-400">
               Biz bilan birga
             </span>
@@ -153,60 +167,71 @@ function Footer() {
           </div>
 
           {/* PARTNER CARDS */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {partners.map((partner) => (
-              <div
-                key={partner.id}
-                className="group flex min-h-[190px] flex-col items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/[0.09] hover:shadow-xl hover:shadow-purple-900/20"
-              >
-                {/* LOGO AREA */}
-                <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3">
-                  {partner.type === "fimmi" ? (
-                    <div className="flex h-full w-full flex-col items-center justify-center rounded-lg bg-gradient-to-br from-[#6843E5] to-[#9B7AFF]">
-                      <span className="text-4xl font-black tracking-tight text-white">
-                        Fimmi
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
+            {partners.map((partner) => {
+              const card = (
+                <div className="group flex min-h-[190px] h-full flex-col items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/[0.09] hover:shadow-xl hover:shadow-purple-900/20">
+                  {/* LOGO */}
+                  <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3">
+                    {partner.type === "fimmi" ? (
+                      <div className="flex h-full w-full flex-col items-center justify-center rounded-lg bg-gradient-to-br from-[#6843E5] to-[#9B7AFF]">
+                        <span className="text-4xl font-black tracking-tight text-white">
+                          Fimmi
+                        </span>
+
+                        <span className="mt-1 text-xs font-semibold text-white/80">
+                          fimmi.uz
+                        </span>
+                      </div>
+                    ) : (
+                      <img
+                        src={partner.image}
+                        alt={`${partner.name} logotipi`}
+                        className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+
+                  {/* NAME */}
+                  <div className="mt-4">
+                    <h4 className="text-sm font-extrabold text-white">
+                      {partner.name}
+                    </h4>
+
+                    <p className="mt-1 text-[11px] leading-5 text-purple-200/60">
+                      {partner.subtitle}
+                    </p>
+
+                    {partner.href && (
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-purple-300 transition group-hover:text-white">
+                        Saytga o‘tiş
+                        <ExternalLink size={12} />
                       </span>
-
-                      <span className="mt-1 text-xs font-semibold text-white/80">
-                        fimmi.uz
-                      </span>
-                    </div>
-                  ) : (
-                    <img
-                      src={partner.image}
-                      alt={`${partner.name} logotipi`}
-                      className={`transition duration-300 group-hover:scale-105 ${partner.imageClass}`}
-                      loading="lazy"
-                    />
-                  )}
+                    )}
+                  </div>
                 </div>
+              );
 
-                {/* PARTNER NAME */}
-                <div className="mt-4">
-                  <h4 className="text-sm font-extrabold text-white">
-                    {partner.name}
-                  </h4>
-
-                  <p className="mt-1 text-[11px] leading-5 text-purple-200/60">
-                    {partner.subtitle}
-                  </p>
-
-                  {partner.type === "fimmi" && (
-                    <a
-                      href="https://fimmi.uz"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-purple-300 transition hover:text-white"
-                    >
-                      Saytga o‘tish
-                      <ExternalLink size={12} />
-                    </a>
-                  )}
+              return partner.href ? (
+                <a
+                  key={partner.id}
+                  href={partner.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${partner.name} saytiga o‘tish`}
+                  className="h-full"
+                >
+                  {card}
+                </a>
+              ) : (
+                <div key={partner.id} className="h-full">
+                  {card}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-        </div>
+        </section>
 
         {/* BOTTOM */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">

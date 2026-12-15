@@ -11,16 +11,33 @@ import {
   Building2,
   UserRound,
   RefreshCw,
+  Video,
+  Play,
 } from "lucide-react";
 
 const API_URL = "https://jobfinder-kx44.onrender.com";
+
+const videos = [
+  {
+    id: "vodiy-video",
+    title: "Vodiy1.uz",
+    description: "Ta’lim va yoshlar haqida video lavha",
+    src: "/videos/777.mp4",
+  },
+  {
+    id: "second-video",
+    title: "Ikkinchi video",
+    description: "Video lavha",
+    src: "/videos/77.mp4",
+  },
+];
 
 function Home() {
   const [vacancies, setVacancies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Eng sönggi eʼlonlarni oliş
+  // Eng so‘nggi e’lonlarni olish
   const fetchLatestVacancies = async () => {
     try {
       setLoading(true);
@@ -32,7 +49,7 @@ function Home() {
 
       if (!response.ok) {
         throw new Error(
-          data.message || "Eʼlonlarni yuklaşda xatolik yuz berdi.",
+          data.message || "E’lonlarni yuklashda xatolik yuz berdi.",
         );
       }
 
@@ -45,10 +62,10 @@ function Home() {
             : null;
 
       if (!list) {
-        throw new Error("Serverdan eʼlonlar röyxati olinmadi.");
+        throw new Error("Serverdan e’lonlar ro‘yxati olinmadi.");
       }
 
-      // Eng yangilarini birinçi joylaştiriş
+      // Eng yangilarini birinchi joylashtirish
       const sortedVacancies = [...list].sort((a, b) => {
         const dateA = new Date(a.createdAt || 0).getTime() || 0;
         const dateB = new Date(b.createdAt || 0).getTime() || 0;
@@ -56,10 +73,10 @@ function Home() {
         return dateB - dateA;
       });
 
-      // Faqat oxirgi 9 ta eʼlon
+      // Faqat oxirgi 9 ta e’lon
       setVacancies(sortedVacancies.slice(0, 9));
     } catch (err) {
-      console.error("Home eʼlonlar xatosi:", err);
+      console.error("Home e’lonlar xatosi:", err);
       setError(err.message);
     } finally {
       setLoading(false);
@@ -102,7 +119,67 @@ function Home() {
 
       {/* CATEGORIES */}
       <Categories />
+      {/* VIDEOLAR BO‘LIMI */}
+      <section className="mx-auto mt-16 max-w-[1440px] px-4 md:px-6">
+        {/* HEADER */}
+        <div className="mb-8 text-center">
+          <div className="mb-3 flex justify-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-100 text-purple-600">
+              <Video size={25} />
+            </span>
+          </div>
 
+          <span className="text-sm font-bold uppercase tracking-widest text-purple-600">
+            Video lavhalar
+          </span>
+
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-500">
+            Bizning videolarimizni tomosha qiling va yangi imkoniyatlar bilan
+            tanishing.
+          </p>
+        </div>
+
+        {/* VIDEO CARDS */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {videos.map((video) => (
+            <div
+              key={video.id}
+              className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition hover:shadow-lg sm:p-5"
+            >
+              {/* VIDEO TITLE */}
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                  <Play size={21} />
+                </div>
+
+                <div>
+                  <h3 className="font-extrabold text-[#241B45]">
+                    {video.title}
+                  </h3>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    {video.description}
+                  </p>
+                </div>
+              </div>
+
+              {/* REAL VIDEO PLAYER */}
+              <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+                <video
+                  controls
+                  playsInline
+                  preload="auto"
+                  className="block h-full w-full object-contain"
+                  controlsList="nodownload"
+                >
+                  <source src={video.src} type="video/mp4" />
+                  Brauzeringiz videoni qöllab-quvvatlamaydi.
+                </video>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
       {/* LATEST VACANCIES */}
       <section className="mx-auto mt-14 max-w-[1440px] px-4 md:px-6">
         {/* SECTION HEADER */}
@@ -117,11 +194,11 @@ function Home() {
             </div>
 
             <h2 className="text-2xl font-extrabold text-[#241B45] sm:text-3xl">
-              Sönggi eʼlonlar
+              Sönggi e’lonlar
             </h2>
 
             <p className="mt-2 text-sm text-gray-500">
-              Platformaga joylaştirilgan eng yangi 9 ta eʼlon.
+              Platformaga joylashtirilgan eng yangi 9 ta e’lon.
             </p>
           </div>
 
@@ -129,7 +206,7 @@ function Home() {
             to="/vacancies"
             className="inline-flex items-center gap-2 self-start rounded-xl bg-purple-50 px-5 py-3 text-sm font-bold text-purple-600 transition hover:bg-purple-600 hover:text-white sm:self-auto"
           >
-            Barça eʼlonlar
+            Barcha e’lonlar
             <ArrowRight size={18} />
           </Link>
         </div>
@@ -140,7 +217,7 @@ function Home() {
             <Loader2 size={38} className="animate-spin text-purple-600" />
 
             <p className="mt-4 text-sm font-medium text-gray-500">
-              Eʼlonlar yuklanmoqda...
+              E’lonlar yuklanmoqda...
             </p>
           </div>
         )}
@@ -153,7 +230,7 @@ function Home() {
             </div>
 
             <h3 className="mt-5 text-lg font-bold text-gray-900">
-              Eʼlonlarni yuklab bölmadi
+              E’lonlarni yuklab bo‘lmadi
             </h3>
 
             <p className="mt-2 max-w-md text-sm text-gray-500">{error}</p>
@@ -164,7 +241,7 @@ function Home() {
               className="mt-5 flex items-center gap-2 rounded-xl bg-purple-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-purple-700"
             >
               <RefreshCw size={17} />
-              Qayta uriniş
+              Qayta urinish
             </button>
           </div>
         )}
@@ -273,7 +350,7 @@ function Home() {
                       )}
 
                       {/* BOTTOM */}
-                      <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 pt-5 mt-6">
+                      <div className="mt-auto mt-6 flex items-center justify-between gap-3 border-t border-gray-100 pt-5">
                         <div className="min-w-0">
                           <p className="text-xs text-gray-400">
                             {isJob
@@ -285,6 +362,14 @@ function Home() {
                             {item.salary || "Kelişiladi"}
                           </p>
                         </div>
+
+                        <Link
+                          to={`/vacancy/${item._id}`}
+                          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-purple-50 px-4 py-3 text-sm font-bold text-purple-600 transition hover:bg-purple-600 hover:text-white"
+                        >
+                          Batafsil
+                          <ArrowRight size={16} />
+                        </Link>
                       </div>
                     </div>
                   );
@@ -298,11 +383,11 @@ function Home() {
                 </div>
 
                 <h3 className="mt-6 text-xl font-extrabold text-[#241B45]">
-                  Hozirça eʼlonlar mavjud emas
+                  Hozirça e’lonlar mavjud emas
                 </h3>
 
                 <p className="mt-2 max-w-md text-sm leading-6 text-gray-500">
-                  Birinçi bölib eʼlon joylaștiring va yangi imkoniyatlardan
+                  Birinçi bölib e’lon joylaştiring va yangi imkoniyatlardan
                   foydalaning.
                 </p>
 
@@ -310,7 +395,7 @@ function Home() {
                   to="/create-vacancy"
                   className="mt-6 inline-flex items-center gap-2 rounded-xl bg-purple-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-purple-700"
                 >
-                  Eʼlon joylaştiriş
+                  E’lon joylaştiriş
                   <ArrowRight size={17} />
                 </Link>
               </div>
@@ -325,7 +410,7 @@ function Home() {
               to="/vacancies"
               className="inline-flex items-center gap-2 rounded-xl border border-purple-200 bg-white px-8 py-3.5 text-sm font-bold text-purple-600 shadow-sm transition hover:border-purple-600 hover:bg-purple-600 hover:text-white"
             >
-              Barça eʼlonlarni köriş
+              Barcha e’lonlarni köriş
               <ArrowRight size={18} />
             </Link>
           </div>
@@ -335,7 +420,7 @@ function Home() {
   );
 }
 
-// EʼLON MAʼLUMOTLARI
+// E’LON MA’LUMOTLARI
 function InfoItem({ icon, text }) {
   return (
     <div className="flex min-w-0 items-center gap-2 text-sm text-gray-500">
