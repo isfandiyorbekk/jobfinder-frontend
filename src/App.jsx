@@ -8,7 +8,7 @@ import MyVacancies from "./pages/MyVacancies";
 import Vacancies from "./pages/Vacancies";
 import Workers from "./pages/Workers";
 import About from "./pages/About";
-
+import DetailPage from "./pages/DetailPage";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -41,6 +41,10 @@ const router = createBrowserRouter([
       {
         path: "about",
         element: <About />,
+      },
+      {
+        path: "/vacancy/:id",
+        element: <DetailPage />,
       },
     ],
   },
