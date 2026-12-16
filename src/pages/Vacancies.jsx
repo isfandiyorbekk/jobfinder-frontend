@@ -419,6 +419,13 @@ function Vacancies() {
                           {vacancy.salary || "Kelişiladi"}
                         </p>
                       </div>
+                      <Link
+                        to={`/vacancy/${vacancy._id}`}
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-purple-50 px-4 py-3 text-sm font-bold text-purple-600 transition hover:bg-purple-600 hover:text-white"
+                      >
+                        Batafsil
+                        <ArrowRight size={16} />
+                      </Link>
                     </div>
                   </div>
                 ))}
